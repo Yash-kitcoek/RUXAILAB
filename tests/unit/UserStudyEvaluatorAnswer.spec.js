@@ -47,6 +47,14 @@ describe('UserStudyEvaluatorAnswer', () => {
     })
   })
 
+  it('uses the new lastUpdate when an existing answer is saved again', () => {
+    const saved = new UserStudyEvaluatorAnswer({ lastUpdate: 1000 })
+    const current = new UserStudyEvaluatorAnswer({ lastUpdate: 2000 })
+    const merged = UserStudyEvaluatorAnswer.mergeProgress(saved, current)
+
+    expect(merged.toFirestore().lastUpdate).toBe(2000)
+  })
+
   it('serializes and preserves total test time', () => {
     const saved = new UserStudyEvaluatorAnswer({ totalTestTimeMs: 5000 })
     const current = new UserStudyEvaluatorAnswer({ totalTestTimeMs: 7200 })
